@@ -1,0 +1,131 @@
+/* CSS Variables */
+:root {
+    --primary-color: #4f46e5;
+    --high-color: #ef4444;
+    --medium-color: #f59e0b;
+    --low-color: #22c55e;
+    --background-color: #f4f5f9;
+}
+
+/* Basic Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    padding: 30px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+h1 {
+    color: #222;
+}
+
+/* Task Form */
+.task-form {
+    display: flex;
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Kanban Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Columns */
+.column {
+    background-color: #e9eaf0;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 400px;
+}
+
+.column h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Task Cards */
+.task-card {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.task-title {
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.task-card p {
+    margin-top: 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Priority Labels */
+.priority-high {
+    background-color: #fee2e2;
+    color: var(--high-color);
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.priority-medium {
+    background-color: #fef3c7;
+    color: var(--medium-color);
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.priority-low {
+    background-color: #dcfce7;
+    color: var(--low-color);
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

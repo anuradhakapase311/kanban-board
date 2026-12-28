@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body>
+
+    <header>
+        <h1>My Kanban Board</h1>
+
+        <form class="task-form">
+            <input type="text" placeholder="Enter task name">
+
+            <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="button">Add Task</button>
+        </form>
+    </header>
+
+    <main class="board">
+
+        <section class="column">
+            <h2>To Do (3)</h2>
+
+            <div class="task-card">
+                <h3 class="task-title">Complete HTML</h3>
+                <span class="priority-high">High</span>
+                <p>Due: 28 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3 class="task-title">Learn CSS</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: 29 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3 class="task-title">Practice Coding</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: 30 Dec 2026</p>
+            </div>
+        </section>
+
+        <section class="column">
+            <h2>In Progress (2)</h2>
+
+            <div class="task-card">
+                <h3 class="task-title">Build Portfolio</h3>
+                <span class="priority-high">High</span>
+                <p>Due: 31 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3 class="task-title">Learn JavaScript</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: 2 Jan 2027</p>
+            </div>
+        </section>
+
+        <section class="column">
+            <h2>Done (1)</h2>
+
+            <div class="task-card">
+                <h3 class="task-title">Create Project Folder</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: 26 Dec 2026</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
