@@ -3,79 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kanban Board</title>
+    <title>My Kanban Board</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<script src="script.js"></script>
+
 <body>
 
     <header>
         <h1>My Kanban Board</h1>
 
-        <form class="task-form">
-            <input type="text" placeholder="Enter task name">
+        <form class="task-form" id="taskForm">
+            <input 
+                type="text" 
+                id="taskInput"
+                placeholder="Enter task name"
+            >
 
-            <select>
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+            <select id="priorityInput">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
             </select>
 
-            <button type="button">Add Task</button>
+            <button type="submit">Add Task</button>
         </form>
     </header>
 
-    <main class="board">
+    <main class="board" id="board">
 
-        <section class="column">
-            <h2>To Do (3)</h2>
-
-            <div class="task-card">
-                <h3 class="task-title">Complete HTML</h3>
-                <span class="priority-high">High</span>
-                <p>Due: 28 Dec 2026</p>
-            </div>
-
-            <div class="task-card">
-                <h3 class="task-title">Learn CSS</h3>
-                <span class="priority-medium">Medium</span>
-                <p>Due: 29 Dec 2026</p>
-            </div>
-
-            <div class="task-card">
-                <h3 class="task-title">Practice Coding</h3>
-                <span class="priority-low">Low</span>
-                <p>Due: 30 Dec 2026</p>
-            </div>
+        <section class="column" id="todo">
+            <h2>To Do (<span id="todoCount">0</span>)</h2>
+            <div class="task-list"></div>
         </section>
 
-        <section class="column">
-            <h2>In Progress (2)</h2>
-
-            <div class="task-card">
-                <h3 class="task-title">Build Portfolio</h3>
-                <span class="priority-high">High</span>
-                <p>Due: 31 Dec 2026</p>
-            </div>
-
-            <div class="task-card">
-                <h3 class="task-title">Learn JavaScript</h3>
-                <span class="priority-medium">Medium</span>
-                <p>Due: 2 Jan 2027</p>
-            </div>
+        <section class="column" id="doing">
+            <h2>In Progress (<span id="doingCount">0</span>)</h2>
+            <div class="task-list"></div>
         </section>
 
-        <section class="column">
-            <h2>Done (1)</h2>
-
-            <div class="task-card">
-                <h3 class="task-title">Create Project Folder</h3>
-                <span class="priority-low">Low</span>
-                <p>Due: 26 Dec 2026</p>
-            </div>
+        <section class="column" id="done">
+            <h2>Done (<span id="doneCount">0</span>)</h2>
+            <div class="task-list"></div>
         </section>
 
     </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

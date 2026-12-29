@@ -238,3 +238,47 @@ button:hover {
         min-height: 250px;
     }
 }
+/* Task Action Buttons */
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.task-actions button {
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+.move-left,
+.move-right {
+    background-color: #e9e3ff;
+    color: #6949a5;
+}
+
+.move-left:hover,
+.move-right:hover {
+    background-color: #d5c9ff;
+}
+
+.delete-task {
+    background-color: #ffe5e5;
+    color: #d64545;
+}
+
+.delete-task:hover {
+    background-color: #ffcaca;
+}
