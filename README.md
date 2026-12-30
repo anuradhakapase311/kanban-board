@@ -55,7 +55,12 @@ Screenshots of the project will be added here.
 
 ## Live Demo
 
-Coming Soon.
+Check out the live project here:
+
+https://anuradhakapase311.github.io/kanban-board/
+
+
+
 
 ## Author
 
