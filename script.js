@@ -1,16 +1,29 @@
-// 1. Tasks Array
+// 1. Load Tasks from localStorage
 
-let tasks = [
-    { id: 1, title: "Complete HTML", priority: "high", status: "todo" },
-    { id: 2, title: "Learn CSS", priority: "medium", status: "todo" },
-    { id: 3, title: "Practice Coding", priority: "low", status: "todo" },
-    { id: 4, title: "Build Portfolio", priority: "high", status: "doing" },
-    { id: 5, title: "Learn JavaScript", priority: "medium", status: "doing" },
-    { id: 6, title: "Create Project Folder", priority: "low", status: "done" }
-];
+let tasks = [];
+
+try {
+    const savedTasks = localStorage.getItem("kanbanTasks");
+
+    tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+    if (!Array.isArray(tasks)) {
+        tasks = [];
+    }
+
+} catch (error) {
+    tasks = [];
+}
 
 
-// 2. Render Function
+// 2. Save Tasks Function
+
+function saveTasks() {
+    localStorage.setItem("kanbanTasks", JSON.stringify(tasks));
+}
+
+
+// 3. Render Function
 
 function render() {
 
@@ -26,7 +39,16 @@ function render() {
     let doingCount = 0;
     let doneCount = 0;
 
+    const searchText = document
+        .getElementById("searchInput")
+        .value.toLowerCase().trim();
+
     tasks.forEach(function(task) {
+
+        // Search Filter
+        if (!task.title.toLowerCase().includes(searchText)) {
+            return;
+        }
 
         const card = document.createElement("div");
         card.className = "task-card";
@@ -41,8 +63,6 @@ function render() {
 
         card.appendChild(title);
         card.appendChild(priority);
-
-        // Action buttons
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
@@ -94,7 +114,7 @@ function render() {
 }
 
 
-// 3. Add Task Functionality
+// 4. Add Task Functionality
 
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
@@ -120,13 +140,14 @@ taskForm.addEventListener("submit", function(event) {
 
     tasks.push(newTask);
 
+    saveTasks();
     render();
 
     taskInput.value = "";
 });
 
 
-// 4. Move and Delete Task Functionality
+// 5. Move and Delete Functionality
 
 const board = document.getElementById("board");
 
@@ -148,8 +169,6 @@ board.addEventListener("click", function(event) {
 
     if (!task) return;
 
-    // Move Left
-
     if (button.classList.contains("move-left")) {
 
         const currentIndex = statusOrder.indexOf(task.status);
@@ -160,8 +179,6 @@ board.addEventListener("click", function(event) {
 
     }
 
-    // Move Right
-
     else if (button.classList.contains("move-right")) {
 
         const currentIndex = statusOrder.indexOf(task.status);
@@ -171,8 +188,6 @@ board.addEventListener("click", function(event) {
         }
 
     }
-
-    // Delete Task
 
     else if (button.classList.contains("delete-task")) {
 
@@ -188,11 +203,84 @@ board.addEventListener("click", function(event) {
 
     }
 
+    saveTasks();
     render();
 
 });
 
 
-// 5. Display Board
+// 6. Import Sample Tasks from API
+
+const importButton = document.getElementById("importButton");
+const message = document.getElementById("message");
+
+importButton.addEventListener("click", async function() {
+
+    importButton.disabled = true;
+    importButton.textContent = "Importing...";
+    message.textContent = "";
+
+    try {
+
+       const response = await fetch(
+        "https://jsonplaceholder.typicode.com/todos?_limit=5",
+       {
+        signal: AbortSignal.timeout(10000)
+       }
+      );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+
+        const data = await response.json();
+
+        const importedTasks = data.map(function(item) {
+
+            return {
+                id: Date.now() + item.id,
+                title: item.title,
+                priority: "medium",
+                status: item.completed ? "done" : "todo"
+            };
+
+        });
+
+        tasks.push(...importedTasks);
+
+        saveTasks();
+        render();
+
+        message.textContent = "5 sample tasks imported successfully!";
+
+    }
+
+    catch (error) {
+
+        message.textContent =
+            "Unable to import tasks. Please check your internet connection.";
+
+    }
+
+    finally {
+
+        importButton.disabled = false;
+        importButton.textContent = "Import Sample Tasks";
+
+    }
+
+});
+
+
+// 7. Search Functionality
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function() {
+    render();
+});
+
+
+// 8. Display Board
 
 render();

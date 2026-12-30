@@ -282,3 +282,51 @@ button:hover {
 .delete-task:hover {
     background-color: #ffcaca;
 }
+/* Week 3 - Search and Import */
+
+.week3-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+#searchInput {
+    padding: 11px 15px;
+    border: 1px solid #c9b8e8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    min-width: 220px;
+}
+
+#searchInput:focus {
+    border-color: #9875d1;
+}
+
+#importButton {
+    padding: 11px 18px;
+    background: #8064b5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#importButton:hover {
+    background: #684a9e;
+}
+
+#importButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
