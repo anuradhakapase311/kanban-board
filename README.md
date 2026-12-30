@@ -1,37 +1,62 @@
-# My Kanban Board
+# Kanban Board Application
 
-A simple and interactive Kanban Board built using HTML, CSS and JavaScript.
+A responsive task management application built using HTML, CSS and JavaScript as part of the Skill-Me Internship Program.
 
-## Week 3 Features
+## Project Overview
 
-- Add new tasks with priority.
-- Move tasks between To Do, In Progress and Done.
-- Delete tasks.
-- Save tasks using localStorage.
-- Import 5 sample tasks from JSONPlaceholder API.
-- Search tasks by title.
-- Display loading message while importing.
-- Handle API errors using try/catch.
+This Kanban Board helps users organize their daily tasks into three columns: To Do, In Progress and Done.
+
+## Features
+
+### Week 1 - Basic Board
+- Three Kanban columns
+- Task cards
+- Priority labels
+- Clean and attractive UI
+
+### Week 2 - Task Management
+- Add new tasks
+- Delete tasks
+- Move tasks between columns
+- Task management buttons
+
+### Week 3 - Advanced Features
+- Save tasks using Local Storage
+- Search tasks
+- Import sample tasks using API
+- Task data persistence after refresh
+
+### Week 4 - Drag & Drop and Deployment
+- Drag and Drop functionality
+- Highlight target column while dragging
+- Keyboard-friendly move buttons
+- Responsive mobile-friendly layout
+- GitHub Pages deployment
 
 ## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
-- LocalStorage
-- Fetch API
+- Local Storage
+- HTML Drag and Drop API
 - JSONPlaceholder API
+- Git and GitHub
+
+## Screenshots
+
+Screenshots of the project will be added here.
 
 ## How to Run
 
 1. Clone this repository.
 2. Open the project folder in VS Code.
-3. Run index.html using Live Server.
+3. Open index.html using Live Server.
 
-## API Used
+## Live Demo
 
-https://jsonplaceholder.typicode.com/todos?_limit=5
+Coming Soon.
 
-## Developer
+## Author
 
 Anuradha Kapase

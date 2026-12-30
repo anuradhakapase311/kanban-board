@@ -330,3 +330,76 @@ button:hover {
     margin-top: 10px;
     font-size: 14px;
 }
+/* Week 4 - Drag and Drop Effects */
+
+.task-card {
+    cursor: grab;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.5;
+    transform: scale(0.97);
+}
+
+#todo.drag-over,
+#doing.drag-over,
+#done.drag-over {
+    background-color: #e8e0ff;
+    border: 2px dashed #9875d5;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+/* Week 4 - Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    #board {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .column {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .task-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+@media screen and (max-width: 375px) {
+
+    body {
+        padding: 10px;
+    }
+
+    #board {
+        gap: 15px;
+    }
+
+    .column {
+        padding: 12px;
+    }
+
+    .task-card {
+        padding: 12px;
+    }
+
+    .task-title {
+        font-size: 14px;
+    }
+
+    .task-actions button {
+        padding: 5px 9px;
+    }
+
+}
